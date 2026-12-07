@@ -301,6 +301,28 @@ th,td{padding:0.75rem 1rem;text-align:left}
   "description": "Everything businesses need to know before leasing warehouse or industrial space in Las Vegas in 2026."
 }
 </script>
+<style id="light-theme">
+/* white theme: the old navy blocks become white and light grey, with dark text */
+.bg-navy-900{background-color:#fff}
+.bg-navy-800{background-color:#F7F8FA}
+.bg-navy-700{background-color:#EEF1F5}
+.border-navy-700{border-color:#E3E7EC}
+nav.bg-navy-900{background-color:rgba(255,255,255,0.96)}
+.hero-bg{background:#F7F8FA;border-bottom:1px solid #E3E7EC}
+.hero-bg::before{display:none}
+.bg-navy-900 .text-white,.bg-navy-800 .text-white,.hero-bg .text-white,nav .text-white,footer .text-white,.bg-navy-900.text-white,.bg-navy-800.text-white{color:#111827}
+.bg-navy-900 .text-slate-300,.bg-navy-800 .text-slate-300,.hero-bg .text-slate-300,nav .text-slate-300,footer .text-slate-300{color:#374151}
+.bg-navy-900 .text-slate-400,.bg-navy-800 .text-slate-400,.hero-bg .text-slate-400,nav .text-slate-400,footer .text-slate-400,.bg-navy-900 .text-slate-500,.bg-navy-800 .text-slate-500,footer .text-slate-500{color:#6B7280}
+.hero-bg .border-slate-500{border-color:#CBD2DA}
+nav .hover\:text-white:hover{color:#C94F08}
+.hero-bg .hover\:text-gold:hover,.hero-bg .hover\:border-gold:hover{color:#C94F08;border-color:#C94F08}
+.bg-gold,.bg-gold.text-white,a.bg-gold{color:#fff}
+.text-gold{color:#C94F08}
+.bg-gold{background-color:#C94F08}
+.hover\:bg-gold-light:hover{background-color:#A94207}
+.page-banner{display:block;width:100%;height:300px!important;object-fit:cover;border-bottom:1px solid #E3E7EC}
+@media(max-width:760px){.page-banner{height:170px!important}}
+</style>
 </head>
 
 <body class="bg-white text-slate-800 antialiased">
@@ -313,11 +335,12 @@ th,td{padding:0.75rem 1rem;text-align:left}
     <div class="flex items-center gap-4">
       <a href="https://lasvegaswarehouseforlease.com/lease-negotiation.html" class="hidden sm:block text-slate-300 hover:text-white text-sm font-medium transition-colors">Lease Negotiation</a>
       <a href="https://lasvegaswarehouseforlease.com/warehouse-for-lease-henderson.html" class="hidden sm:block text-slate-300 hover:text-white text-sm font-medium transition-colors">Henderson</a>
-      <a href="https://lasvegaswarehouseforlease.com#units" class="hidden sm:block text-slate-300 hover:text-white text-sm font-medium transition-colors">View Listings</a>
       <a href="https://lasvegaswarehouseforlease.com#requirements" class="bg-gold hover:bg-gold-light text-white text-sm font-semibold px-4 py-2 rounded transition-colors">Find Space Free</a>
     </div>
   </div>
 </nav>
+<img class="page-banner" src="/assets/photos/banner-guide.jpg" alt="Tall warehouse racking inside a bright warehouse" width="1400" height="933" fetchpriority="high" style="object-position:center 40%">
+
 
 <!-- HERO -->
 <div class="hero-bg py-20 sm:py-28">
@@ -957,49 +980,6 @@ echo "Part 1 done"
 </footer>
 
 <script>
-// FAQ accordion
-const faqs = [
-  ["What is an NNN lease?","NNN stands for triple net. The tenant pays base rent plus three additional costs: property taxes, building insurance, and common area maintenance (CAM). This is the industry standard for commercial and industrial leases in Las Vegas. The benefit to tenants is that base rents are lower than gross leases — you pay for what you use, and operating costs are transparent rather than bundled into an inflated gross rent."],
-  ["How much warehouse space do I need?","A useful starting point is 1,000 SF per employee for light industrial or e-commerce operations, plus additional space for inventory, equipment, and growth. Most small operators start at 1,500–3,000 SF. Businesses with significant inventory — e-commerce, distributors, importers — often need 3–5x more space than they initially estimate. Jason works with every tenant to calculate the right size based on their specific operation and 12-month growth plan."],
-  ["What are CAM charges in a Las Vegas warehouse lease?","CAM (Common Area Maintenance) covers shared costs of maintaining the industrial park — parking lots, landscaping, exterior lighting, roofing maintenance, and building insurance. In Las Vegas, CAM typically adds $0.10–$0.35 per SF per month on top of base rent. Always ask for an itemised CAM estimate before signing, and negotiate a CAM cap — a ceiling on how much CAM can increase year-over-year."],
-  ["What is clear height in a warehouse?","Clear height is the usable vertical space inside a warehouse from the floor to the lowest obstruction — sprinkler heads, structural beams, or lighting. Standard Las Vegas flex and industrial units range from 16–24 feet clear height. Mid-size warehouses typically offer 24–28 feet. Large distribution centres reach 32–40 feet clear. Taller clear height allows higher racking systems and more efficient inventory storage per square foot."],
-  ["What is dock-high loading?","Dock-high loading means the loading bay floor is elevated to match the floor height of a standard semi-truck trailer — typically 48–52 inches above ground level. This allows pallets and goods to be transferred directly between the trailer and the warehouse floor without ramps or lift equipment. Essential for distribution, logistics, and businesses receiving or shipping significant pallet volumes."],
-  ["What is grade-level loading?","Grade-level (or drive-in) loading means the warehouse door is at ground level, allowing vans, pick-up trucks, smaller box trucks, and forklifts to drive directly into the unit. Common in flex and small-bay industrial units. Ideal for e-commerce operators, contractors, auto businesses, and small distributors who don't need dock-high capability."],
-  ["How long are warehouse leases in Las Vegas?","Most Las Vegas industrial leases run 12–60 months (1–5 years). Small flex units under 5,000 SF commonly offer 12–24 month terms. Larger distribution facilities (10,000+ SF) typically require 3–5 year commitments. Longer terms generally secure better rental rates, larger tenant improvement allowances, and more landlord concessions. Always negotiate renewal options into your lease from day one."],
-  ["What credit is required to lease a warehouse in Las Vegas?","Most Las Vegas landlords require 2–3 years of business financial statements, a personal guarantee from the principal owner, and 1–3 months security deposit. Newer businesses (under 2 years old) may be required to prepay additional months of rent upfront or provide a larger deposit. Strong business credit history and good personal credit significantly improves your negotiating position."],
-  ["Can I expand my warehouse space later?","Yes — many Las Vegas industrial leases include expansion options or rights of first refusal on adjacent units within the same complex. A good tenant rep broker will negotiate these provisions into your original lease, protecting your ability to expand without relocating when your business grows. In tight markets, expansion options have real value — don't overlook them."],
-  ["What industries use flex space in Las Vegas?","Las Vegas flex space serves an extremely diverse range of businesses: e-commerce and Amazon FBA operations, auto detailers and specialty auto businesses, custom fabricators and metalworkers, food and beverage producers, medical device companies, technology firms needing lab and office space, contractors and trade businesses, content creators and video production studios, wholesale distributors, import/export businesses, and professional service firms needing storage. The combination of office and warehouse makes flex space one of the most versatile commercial property types available."],
-  ["How much is the security deposit on a Las Vegas warehouse?","Typically 1–3 months of base rent for established businesses with strong credit. Newer businesses or those with limited financial history may need to provide 3–6 months upfront. Security deposits are fully negotiable — a strong broker with a well-prepared tenant package can significantly reduce the deposit requirement, particularly for businesses with solid personal credit and a personal guarantee."],
-  ["What operating costs should I expect beyond the base rent?","Budget for: NNN expenses ($0.15–$0.40/SF/month for taxes, insurance, and CAM), electricity (can be significant for manufacturing and 3-phase operations), internet and telecommunications, signage costs if applicable, any tenant improvement costs above the landlord's TI allowance, business licence fees, and commercial insurance. For a 3,000 SF unit at $14.40/SF/YR base rent, total monthly cost including NNN is typically $3,800–$4,500."],
-  ["What is 3-phase power and do I need it?","3-phase electrical power provides three alternating current cycles offset by 120 degrees, delivering more efficient power for motors and industrial equipment. You need 3-phase if you're running CNC machines, large air compressors, commercial HVAC systems, industrial ovens, welding equipment, or any electric motor over approximately 5 horsepower. Standard single-phase (residential-style) power is sufficient for offices, e-commerce fulfilment, and light assembly. Always confirm the available power capacity before signing a lease if you have specific power requirements."],
-  ["What is a personal guarantee in a commercial lease?","A personal guarantee means the business owner personally guarantees the lease obligations — making them individually liable if the business fails to pay rent. Almost universally required by Las Vegas landlords, particularly for smaller businesses and newer entities. The guarantee may be unlimited (full lease term) or limited (first 12–24 months). Negotiating a burn-off provision — where the guarantee reduces as you build a positive payment history — is worth pursuing on longer leases."],
-  ["Can I sublease my warehouse space in Las Vegas?","Subleasing is possible in most Las Vegas commercial leases but requires landlord consent. The original tenant (you) remains liable to the landlord even if a subtenant defaults. Sublease rights are particularly important if you're signing a long-term lease — negotiate the right to sublease with a reasonable landlord consent provision, and avoid leases that prohibit subleasing entirely."],
-  ["What is a tenant improvement allowance?","A TI (tenant improvement) allowance is a landlord contribution toward the cost of fitting out your space — office buildout, electrical upgrades, HVAC work, painting, and flooring. Typically offered in exchange for a longer lease term. In Las Vegas, TI allowances on industrial leases range from $5–20/SF depending on market conditions, lease length, and the landlord's financial position. On a 5,000 SF unit a $10/SF TI is worth $50,000 toward your fit-out costs."],
-  ["How does free rent work in a commercial lease?","Free rent (or rent abatement) is a period at the start of the lease where no base rent is charged — typically used to compensate for the time spent on tenant improvements before you can occupy. Common on larger units or longer leases. One to three months of free rent on a 3-year lease is achievable in the current Las Vegas market with good negotiation. NNN expenses typically still apply during free rent periods."],
-  ["What is a renewal option in a warehouse lease?","A renewal option gives you the contractual right to extend your lease at the end of the initial term — typically at market rent or a pre-agreed rate. Always include at least one renewal option in your initial lease. Without it, your landlord can refuse to renew or demand significantly higher rent when your term expires. Options typically need to be exercised 6–12 months before lease expiry — set a calendar reminder."],
-  ["What does zoning mean for warehouse use in Las Vegas?","Industrial zoning (M-1 light industrial, M-2 general industrial) governs what business activities are permitted in a warehouse or industrial building. Most warehouse activities are permitted in M-1 or M-2 zones. Some uses — spray booths, hazardous material storage, retail sales, food production — may require specific zoning or additional permits. Always verify your intended use is permitted before signing. Your broker can confirm zoning compliance as part of due diligence."],
-  ["How quickly can I move into a Las Vegas warehouse?","Move-in timeline depends on the condition of the space. Fully built-out units (office, HVAC, power in place) can be occupied within days of signing. Shell spaces requiring tenant improvement work typically need 2–6 weeks depending on scope. Jason can often facilitate same-day showings and fast-track lease execution for tenants with an urgent requirement — text 702-863-6001 with your timeline."],
-  ["Is Las Vegas a good place to relocate my California business?","For many California businesses Las Vegas offers a compelling combination: zero state income tax (vs California's 13.3% top rate), commercial rents 30–50% lower than Los Angeles or San Francisco, no corporate income tax, no inventory tax, and access to a growing Southwest consumer market. Businesses with owner-operators who can establish Nevada residency often achieve the largest savings. Consult a Nevada-licensed CPA for specific tax analysis before relocating."],
-  ["What is the difference between asking rent and effective rent?","Asking rent is the advertised rate. Effective rent accounts for concessions — free rent periods, TI allowances, and reduced CAM contributions — spread over the lease term. A unit asking $16/SF/YR with 3 months free rent on a 36-month term has an effective rate closer to $14.67/SF/YR. Always compare leases on effective rent, not asking rent, to make an accurate comparison between options."],
-  ["Do I need a commercial real estate attorney to sign a warehouse lease?","For leases over 3 years, significant TI work, or complex operational requirements — yes. A commercial lease is a binding legal contract with significant financial implications. Attorney fees for a lease review typically run $500–$1,500 and are well worth the investment on a 5-year, 10,000 SF commitment. For smaller, shorter-term leases on standard forms, an experienced tenant rep broker can often guide you through the key terms without legal review."],
-  ["What happens when my lease expires in Las Vegas?","If you don't act, you typically go month-to-month at the existing rate — but the landlord can terminate with notice (usually 30 days). Don't let your lease expire without a plan. Start renewal negotiations 6–9 months before expiry — landlords prefer to renew good tenants and often offer preferential terms to avoid vacancy. If the rent feels too high at renewal, bring in a broker to negotiate or present competitive alternatives. Jason specialises in lease renewals and expansion negotiations for existing tenants."],
-  ["What should I look for when touring a Las Vegas warehouse?","Key things to check: actual clear height (bring a tape measure or laser), power supply (confirm voltage and amperage with the building engineer), loading door dimensions (height and width), condition of the floor (check for cracks, settlement, or oil stains), HVAC coverage (warehouse areas are often unconditioned), natural light, parking spaces allocated to your unit, and condition of the restrooms. Walk the entire unit including roof access if possible. Ask about any known roof leaks, flooding history, or pest issues."]
-];
-
-const faqContainer = document.getElementById('faq-container');
-faqs.forEach((faq, i) => {
-  const div = document.createElement('div');
-  div.className = 'faq-item bg-white border border-slate-200 rounded-xl overflow-hidden';
-  div.innerHTML = `
-    <button class="faq-q w-full text-left px-5 py-4 flex items-start justify-between gap-4 hover:bg-slate-50 transition-colors" onclick="this.closest('.faq-item').classList.toggle('open')">
-      <span class="font-semibold text-slate-900 text-sm leading-relaxed">${faq[0]}</span>
-      <span class="faq-icon text-gold text-xl flex-shrink-0 mt-0.5">+</span>
-    </button>
-    <div class="faq-answer px-5 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">${faq[1]}</div>
-  `;
-  faqContainer.appendChild(div);
-});
-
 // FAQ accordion
 const faqs = [
   ["What is an NNN lease?","NNN stands for triple net. The tenant pays base rent plus three additional costs: property taxes, building insurance, and common area maintenance (CAM). This is the industry standard for commercial and industrial leases in Las Vegas. The benefit to tenants is that base rents are lower than gross leases — you pay for what you use, and operating costs are transparent rather than bundled into an inflated gross rent."],
