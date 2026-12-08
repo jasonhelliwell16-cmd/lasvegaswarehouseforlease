@@ -39,6 +39,17 @@ src="https://www.facebook.com/tr?id=1335288735356765&ev=PageView&noscript=1"
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://lasvegaswarehouseforlease.com/#website",
+      "url": "https://lasvegaswarehouseforlease.com/",
+      "name": "Las Vegas Warehouse for Lease",
+      "description": "Free tenant representation for businesses leasing warehouse and flex space in Las Vegas.",
+      "publisher": {
+        "@id": "https://lasvegaswarehouseforlease.com/#jason-helliwell"
+      },
+      "inLanguage": "en-US"
+    },
+    {
       "@type": "RealEstateAgent",
       "name": "Jason Helliwell",
       "description": "Las Vegas commercial real estate broker who represents tenants looking for warehouse and flex space, from 2,000 SF to 20,000 SF. Over 30 years in Las Vegas commercial real estate.",
@@ -54,7 +65,27 @@ src="https://www.facebook.com/tr?id=1335288735356765&ev=PageView&noscript=1"
         "addressCountry": "US"
       },
       "areaServed": "Las Vegas, Nevada",
-      "knowsAbout": ["Tenant representation", "Industrial space leasing", "Flex space leasing", "NNN leases", "3-phase power industrial units"]
+      "knowsAbout": [
+        "Tenant representation",
+        "Industrial space leasing",
+        "Flex space leasing",
+        "NNN leases",
+        "3-phase power industrial units"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Simply Vegas",
+        "description": "Las Vegas real estate brokerage",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "3042 S Durango Dr",
+          "addressLocality": "Las Vegas",
+          "addressRegion": "NV",
+          "postalCode": "89117",
+          "addressCountry": "US"
+        }
+      },
+      "@id": "https://lasvegaswarehouseforlease.com/#jason-helliwell"
     },
     {
       "@type": "FAQPage",
@@ -62,27 +93,42 @@ src="https://www.facebook.com/tr?id=1335288735356765&ev=PageView&noscript=1"
         {
           "@type": "Question",
           "name": "What does a tenant representative do?",
-          "acceptedAnswer": {"@type": "Answer", "text": "I find spaces that fit your business, tour them with you, check the power, doors and real costs, and negotiate the rent and lease terms for you. I only work for the tenant."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I find spaces that fit your business, tour them with you, check the power, doors and real costs, and negotiate the rent and lease terms for you. I only work for the tenant."
+          }
         },
         {
           "@type": "Question",
           "name": "Does it cost me anything?",
-          "acceptedAnswer": {"@type": "Answer", "text": "My fee is normally paid by the landlord, so it doesn't cost you anything. I'll tell you exactly how I'm paid before you commit to anything."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "My fee is normally paid by the landlord, so it doesn't cost you anything. I'll tell you exactly how I'm paid before you commit to anything."
+          }
         },
         {
           "@type": "Question",
           "name": "What does NNN mean?",
-          "acceptedAnswer": {"@type": "Answer", "text": "NNN means you pay the base rent plus your share of property taxes, building insurance and common area costs. It's the standard for industrial leases in Las Vegas, so I always work out the full monthly cost, not just the rent."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NNN means you pay the base rent plus your share of property taxes, building insurance and common area costs. It's the standard for industrial leases in Las Vegas, so I always work out the full monthly cost, not just the rent."
+          }
         },
         {
           "@type": "Question",
           "name": "Do I need 3-phase power?",
-          "acceptedAnswer": {"@type": "Answer", "text": "You probably do if you run CNC machines, large compressors, welding equipment, industrial ovens or any motor over about 5 horsepower. Online sellers and light assembly usually don't. Tell me what equipment you run and I'll tell you what to look for."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You probably do if you run CNC machines, large compressors, welding equipment, industrial ovens or any motor over about 5 horsepower. Online sellers and light assembly usually don't. Tell me what equipment you run and I'll tell you what to look for."
+          }
         },
         {
           "@type": "Question",
           "name": "How long are lease terms?",
-          "acceptedAnswer": {"@type": "Answer", "text": "It depends on the building and the space. Shorter terms are possible, and longer terms often get better rent. I'll tell you what's realistic for your business and negotiate the length that suits you."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the building and the space. Shorter terms are possible, and longer terms often get better rent. I'll tell you what's realistic for your business and negotiate the length that suits you."
+          }
         }
       ]
     }
