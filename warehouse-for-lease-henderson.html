@@ -195,20 +195,6 @@ footer a{color:var(--gold)}
 .listing-price{color:var(--text-secondary);font-size:0.95rem;font-weight:600;margin-bottom:0.4rem}
 .listing-meta{color:var(--text-muted);font-size:0.75rem}
 
-#wh-canvas{position:relative}
-.wh-pin{position:absolute;transform:translate(-50%,-100%);cursor:pointer;z-index:20;transition:transform .2s cubic-bezier(0.34,1.56,0.64,1)}
-.wh-pin:hover{transform:translate(-50%,-100%) scale(1.15)}
-.wh-pin.active .wh-pin-marker{background:var(--gold);box-shadow:0 0 0 6px rgba(232,101,10,0.25),0 6px 20px rgba(232,101,10,0.5)}
-.wh-pin-marker{width:36px;height:36px;background:var(--dark);border:2px solid var(--gold);border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(232,101,10,0.3);transition:all .2s;position:relative}
-.wh-pin-marker.nlv{border-color:#3B82F6}
-.wh-pin-marker.nlv span{color:#3B82F6}
-.wh-pin.active .wh-pin-marker.nlv{background:#3B82F6;box-shadow:0 0 0 6px rgba(59,130,246,0.25),0 6px 20px rgba(59,130,246,0.5)}
-.wh-pin.active .wh-pin-marker.nlv span{color:#fff}
-.wh-pin-marker::after{content:'';position:absolute;inset:-5px;border-radius:inherit;border:2px solid rgba(59,130,246,0.3);opacity:0;animation:wh-ripple 2.5s ease-out infinite}
-@keyframes wh-ripple{0%{transform:scale(1);opacity:.6}100%{transform:scale(2);opacity:0}}
-.wh-pin-marker span{transform:rotate(45deg);font-size:12px;font-weight:800;font-family:'Inter',sans-serif}
-.wh-pin-label{text-align:center;margin-top:6px;font-size:9px;font-weight:600;color:rgba(255,255,255,0.85);white-space:nowrap;background:rgba(13,17,23,0.85);border:1px solid rgba(59,130,246,0.3);border-radius:20px;padding:2px 8px;transform:translateX(-50%) translateX(18px);backdrop-filter:blur(4px);letter-spacing:0.03em;text-transform:uppercase}
-@media(max-width:600px){.wh-pin-label{display:none}}
 </style>
 <style>@media(max-width:768px){.hidden-mobile{display:none!important}}@media(max-width:480px){.nav-logo img{height:26px!important}.nav-logo>div:first-child{padding:3px 6px!important}.nav-name{display:none!important}.nav-logo{gap:6px!important}.nav-inner{gap:6px}}html,body{overflow-x:hidden}</style>
 <style>.page-banner{display:block;width:100%;height:300px!important;object-fit:cover;border-bottom:1px solid #E3E7EC}@media(max-width:760px){.page-banner{height:170px!important}}</style>
@@ -258,51 +244,6 @@ footer a{color:var(--gold)}
     <p class="section-sub">Current Henderson industrial and warehouse listings by size and asking rate, compiled from LoopNet, CommercialCafe, and CommercialSearch market data. Addresses withheld for active listings — contact Jason for exact location, full details, and to schedule a tour.</p>
     <p style="font-size:0.78rem;color:var(--text-muted);margin-top:-0.5rem;margin-bottom:1.5rem">Last updated June 2026</p>
 
-    <div id="wh-canvas" style="position:relative;width:100%;padding-bottom:55%;border-radius:10px;overflow:hidden;border:1px solid var(--border);margin-bottom:2rem;background:var(--dark)">
-      <img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTIwMCA2NjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJza3lHcmFkIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMxQTIyMzUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMEQxMTE3Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJtdG5HcmFkIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMyNDMwNDQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMUEyMjM1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KCiAgPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjYwIiBmaWxsPSJ1cmwoI3NreUdyYWQpIi8+CgogIDwhLS0gRGlzdGFudCBtb3VudGFpbiBzaWxob3VldHRlIChSaXZlciBNb3VudGFpbnMgLyBNY0N1bGxvdWdoIFJhbmdlLCBzdHlsaXplZCkgLS0+CiAgPHBhdGggZD0iTTAsMjgwIEw4MCwyMjAgTDE2MCwyNjAgTDI2MCwxODAgTDM0MCwyNDAgTDQyMCwxNjAgTDUyMCwyMzAgTDYyMCwxNzAgTDcyMCwyNTAgTDgyMCwxOTAgTDkyMCwyNjAgTDEwMjAsMjAwIEwxMTIwLDI1NSBMMTIwMCwyMjAgTDEyMDAsNjYwIEwwLDY2MCBaIiBmaWxsPSJ1cmwoI210bkdyYWQpIiBvcGFjaXR5PSIwLjYiLz4KCiAgPCEtLSBNaWQtZ3JvdW5kIGxvdy1yaXNlIHNreWxpbmUgKEhlbmRlcnNvbiBpcyBwcmVkb21pbmFudGx5IGxvdy9taWQtcmlzZSwgZGVzZXJ0IGJ1c2luZXNzLXBhcmsgcHJvZmlsZSkgLS0+CiAgPGcgZmlsbD0iIzFBMjIzNSIgb3BhY2l0eT0iMC44NSI+CiAgICA8cmVjdCB4PSI0MCIgeT0iMzcwIiB3aWR0aD0iNzAiIGhlaWdodD0iMTkwIi8+CiAgICA8cmVjdCB4PSIxMjAiIHk9IjM1MCIgd2lkdGg9IjUwIiBoZWlnaHQ9IjIxMCIvPgogICAgPHJlY3QgeD0iMTgwIiB5PSIzOTAiIHdpZHRoPSI5MCIgaGVpZ2h0PSIxNzAiLz4KICAgIDxyZWN0IHg9IjI5MCIgeT0iMzYwIiB3aWR0aD0iNjAiIGhlaWdodD0iMjAwIi8+CiAgICA8cmVjdCB4PSIzNjAiIHk9IjQwMCIgd2lkdGg9IjExMCIgaGVpZ2h0PSIxNjAiLz4KICAgIDxyZWN0IHg9IjQ5MCIgeT0iMzQwIiB3aWR0aD0iNTUiIGhlaWdodD0iMjIwIi8+CiAgICA8cmVjdCB4PSI1NjAiIHk9IjM4MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxODAiLz4KICAgIDxyZWN0IHg9IjY4MCIgeT0iMzU1IiB3aWR0aD0iNjUiIGhlaWdodD0iMjA1Ii8+CiAgICA8cmVjdCB4PSI3NjAiIHk9IjM5NSIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxNjUiLz4KICAgIDxyZWN0IHg9IjkwMCIgeT0iMzY1IiB3aWR0aD0iNzAiIGhlaWdodD0iMTk1Ii8+CiAgICA8cmVjdCB4PSI5ODUiIHk9IjM4NSIgd2lkdGg9Ijk1IiBoZWlnaHQ9IjE3NSIvPgogICAgPHJlY3QgeD0iMTA5NSIgeT0iMzUwIiB3aWR0aD0iNjAiIGhlaWdodD0iMjEwIi8+CiAgPC9nPgoKICA8IS0tIEEgZmV3IHRhbGxlciBtaWQtcmlzZSBtYXJrZXJzIChob3NwaXRhbCwgb2ZmaWNlIHRvd2VycyBuZWFyIFN0LiBSb3NlIC8gR3JlZW4gVmFsbGV5KSAtLT4KICA8ZyBmaWxsPSIjMjQzMDQ0Ij4KICAgIDxyZWN0IHg9IjIyMCIgeT0iMjgwIiB3aWR0aD0iMzQiIGhlaWdodD0iMjgwIi8+CiAgICA8cmVjdCB4PSI2MTAiIHk9IjI2MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwMCIvPgogICAgPHJlY3QgeD0iOTQwIiB5PSIyNzAiIHdpZHRoPSIzMiIgaGVpZ2h0PSIyOTAiLz4KICA8L2c+CgogIDwhLS0gV2luZG93IGxpZ2h0cyAtLT4KICA8ZyBmaWxsPSIjRTg2NTBBIiBvcGFjaXR5PSIwLjM1Ij4KICAgIDxyZWN0IHg9IjIyNiIgeT0iMzAwIiB3aWR0aD0iNiIgaGVpZ2h0PSI2Ii8+CiAgICA8cmVjdCB4PSIyMjYiIHk9IjMyNSIgd2lkdGg9IjYiIGhlaWdodD0iNiIvPgogICAgPHJlY3QgeD0iMjQwIiB5PSIzMDAiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiLz4KICAgIDxyZWN0IHg9IjI0MCIgeT0iMzQ1IiB3aWR0aD0iNiIgaGVpZ2h0PSI2Ii8+CiAgICA8cmVjdCB4PSI2MTYiIHk9IjI4MCIgd2lkdGg9IjYiIGhlaWdodD0iNiIvPgogICAgPHJlY3QgeD0iNjE2IiB5PSIzMTAiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiLz4KICAgIDxyZWN0IHg9IjYyOCIgeT0iMjk1IiB3aWR0aD0iNiIgaGVpZ2h0PSI2Ii8+CiAgICA8cmVjdCB4PSI5NDYiIHk9IjI5MCIgd2lkdGg9IjYiIGhlaWdodD0iNiIvPgogICAgPHJlY3QgeD0iOTQ2IiB5PSIzMjAiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiLz4KICAgIDxyZWN0IHg9Ijk1OCIgeT0iMzA1IiB3aWR0aD0iNiIgaGVpZ2h0PSI2Ii8+CiAgPC9nPgoKICA8IS0tIEdyb3VuZCBwbGFuZSAtLT4KICA8cmVjdCB4PSIwIiB5PSI1NjAiIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzBEMTExNyIvPgoKICA8IS0tIEhpZ2h3YXkgbGluZXM6IEktNTE1IC8gVVMtOTUgKHZlcnRpY2FsLWlzaCwgTlctU0UpLCBJLTIxNSAoaG9yaXpvbnRhbCksIFNSLTE0NiAoZGlhZ29uYWwgU0UpIC0tPgogIDxnIHN0cm9rZT0iIzVBNjg4MCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBvcGFjaXR5PSIwLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjE0IDEwIj4KICAgIDxwYXRoIGQ9Ik0xODAsNjYwIEw0MjAsNDAiLz4KICAgIDxwYXRoIGQ9Ik0wLDIxMCBMMTIwMCwyMTAiLz4KICAgIDxwYXRoIGQ9Ik03MDAsNjYwIEwxMjAwLDgwIi8+CiAgPC9nPgoKICA8IS0tIEhpZ2h3YXkgbGFiZWxzIC0tPgogIDxnIGZvbnQtZmFtaWx5PSJJbnRlciwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNCOEMwQ0MiIGxldHRlci1zcGFjaW5nPSIxIj4KICAgIDx0ZXh0IHg9IjMzMCIgeT0iMTE1IiB0cmFuc2Zvcm09InJvdGF0ZSgtNTggMzMwIDExNSkiPkktNTE1IC8gVVMtOTU8L3RleHQ+CiAgICA8dGV4dCB4PSIxMDIwIiB5PSIyMDAiPkktMjE1PC90ZXh0PgogICAgPHRleHQgeD0iOTMwIiB5PSIxNzAiIHRyYW5zZm9ybT0icm90YXRlKC00MiA5MzAgMTcwKSI+U1ItMTQ2IMK3IFNULiBST1NFIFBLV1k8L3RleHQ+CiAgPC9nPgoKICA8IS0tIEdyb3VuZCAvIHJvYWQgYWNjZW50IGF0IGJhc2UgLS0+CiAgPHJlY3QgeD0iMCIgeT0iNjAwIiB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI0IiBmaWxsPSIjRTg2NTBBIiBvcGFjaXR5PSIwLjQiLz4KCjwvc3ZnPgo=" alt="Map illustration of Henderson, Nevada industrial submarkets showing highway access via I-515, US-95, I-215, and SR-146 Saint Rose Parkway, with Midway, Gibson Springs, West Henderson, and Black Mountain submarket areas" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
-
-      <!-- HENDERSON PINS -->
-      <div class="wh-pin" data-id="0" style="left:30%;top:32%">
-        <div class="wh-pin-marker nlv"><span>1</span></div>
-        <div class="wh-pin-label">Gibson Springs · 6.8K SF</div>
-      </div>
-      <div class="wh-pin" data-id="1" style="left:48%;top:22%">
-        <div class="wh-pin-marker nlv"><span>2</span></div>
-        <div class="wh-pin-label">Midway · 8.6–94K SF</div>
-      </div>
-      <div class="wh-pin" data-id="2" style="left:60%;top:40%">
-        <div class="wh-pin-marker nlv"><span>3</span></div>
-        <div class="wh-pin-label">St. Rose · 5.1K SF</div>
-      </div>
-      <div class="wh-pin" data-id="3" style="left:38%;top:55%">
-        <div class="wh-pin-marker nlv"><span>4</span></div>
-        <div class="wh-pin-label">West Henderson · 4.8–26.6K SF</div>
-      </div>
-      <div class="wh-pin" data-id="4" style="left:55%;top:62%">
-        <div class="wh-pin-marker nlv"><span>5</span></div>
-        <div class="wh-pin-label">Black Mountain · 21K+ SF</div>
-      </div>
-      <div class="wh-pin" data-id="5" style="left:22%;top:48%">
-        <div class="wh-pin-marker nlv"><span>6</span></div>
-        <div class="wh-pin-label">Whitney Ranch · 1.9K SF</div>
-      </div>
-
-      <div style="position:absolute;top:14px;left:14px;background:rgba(13,17,23,0.88);border:1px solid var(--border);border-radius:6px;padding:7px 12px;font-size:0.72rem;font-weight:600;color:var(--text-secondary);letter-spacing:0.06em;text-transform:uppercase;backdrop-filter:blur(8px)">📍 Henderson Industrial Submarkets</div>
-      <div style="position:absolute;top:14px;right:14px;background:var(--gold);border-radius:6px;padding:7px 12px;font-size:0.72rem;font-weight:700;color:#fff;letter-spacing:0.06em;text-transform:uppercase">Active Listings</div>
-
-    <!-- POPUP CARD -->
-    <div id="wh-popup" style="display:none;position:absolute;z-index:50;width:300px;background:var(--dark-2);border:1px solid var(--border);border-radius:12px;box-shadow:0 24px 64px rgba(17,24,39,0.18);overflow:hidden">
-      <div style="padding:16px">
-        <div id="wh-popup-badge" style="display:inline-block;background:var(--gold);color:#fff;font-size:0.65rem;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px"></div>
-        <button onclick="closeWhPopup()" style="position:absolute;top:10px;right:10px;background:var(--dark-3);border:none;color:var(--text-secondary);width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:14px">&times;</button>
-        <h3 id="wh-popup-title" style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--text-primary);margin:0 0 4px"></h3>
-        <p id="wh-popup-loc" style="font-size:0.75rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin:0 0 10px"></p>
-        <div id="wh-popup-specs" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px"></div>
-        <p id="wh-popup-desc" style="font-size:0.8rem;color:var(--text-secondary);line-height:1.55;margin-bottom:12px"></p>
-        <a href="/#requirements" style="display:block;text-align:center;width:100%;background:#fff;color:var(--gold);border:1.5px solid var(--gold);border-radius:6px;padding:10px;font-size:0.83rem;font-weight:700;text-decoration:none">Contact Jason for Details →</a>
-      </div>
-    </div>
-    </div>
 
     <div class="listing-grid">
 
@@ -553,101 +494,6 @@ faqs.forEach(f => {
   div.className = 'faq-item';
   div.innerHTML = `<button class="faq-q" onclick="this.closest('.faq-item').classList.toggle('open')"><span>${f[0]}</span><span class="faq-icon">+</span></button><div class="faq-a">${f[1]}</div>`;
   c.appendChild(div);
-});
-</script>
-<script>
-const hendersonProperties = [
-  {
-    title: "Gibson Springs Industrial Space",
-    location: "Gibson Springs, Henderson NV 89074",
-    badge: "6,779 SF",
-    specs: [{label:"Size",val:"6,779 SF"},{label:"Clear Height",val:"24'"},{label:"Loading",val:"2 Dock + 1 Grade"},{label:"Type",val:"Industrial"}],
-    desc: "Pacific Business Center — distribution, mid-bay industrial, flex and showroom units on American Pacific Drive at Gibson Road. Fire sprinklers, pit leveler."
-  },
-  {
-    title: "Divisible Industrial Spaces",
-    location: "Midway, Henderson NV",
-    badge: "8,572–94,147 SF",
-    specs: [{label:"Size",val:"8.6K–94K SF"},{label:"Rate",val:"$17.40/SF/YR"},{label:"Built",val:"1999"},{label:"Type",val:"Divisible"}],
-    desc: "Flexible divisible industrial space in Henderson's largest industrial submarket by listing count. Multiple unit configurations available."
-  },
-  {
-    title: "New Construction Industrial Space",
-    location: "St. Rose, Henderson NV",
-    badge: "5,100 SF",
-    specs: [{label:"Size",val:"5,100 SF"},{label:"Rate",val:"$13.80/SF/YR"},{label:"Rating",val:"4-Star"},{label:"Built",val:"2026"}],
-    desc: "Brand-new 4-star industrial space near St. Rose Parkway — competitively priced for new construction."
-  },
-  {
-    title: "Divisible Industrial Spaces",
-    location: "West Henderson, NV",
-    badge: "4,848–26,556 SF",
-    specs: [{label:"Size",val:"4.8K–26.6K SF"},{label:"Rate",val:"$13.20–$16.20/SF/YR"},{label:"Built",val:"2001"},{label:"Type",val:"Divisible"}],
-    desc: "Competitively priced divisible industrial space in West Henderson, the submarket's second-largest concentration of listings."
-  },
-  {
-    title: "Black Mountain Commerce Center",
-    location: "835 W. Warm Springs Rd, Henderson NV",
-    badge: "21,125 SF+",
-    specs: [{label:"Size",val:"21,125 SF+"},{label:"Clear Height",val:"28'"},{label:"Power",val:"4,000A 3-Phase"},{label:"Type",val:"Condo Ownership"}],
-    desc: "New industrial condo development near I-11 and I-215 — 28' clear heights, dock-high and grade loading, ESFR sprinklers, units from ~21,125 SF up to full buildings."
-  },
-  {
-    title: "Whitney Ranch Industrial Space",
-    location: "Whitney Ranch, Henderson NV",
-    badge: "1,968 SF",
-    specs: [{label:"Size",val:"1,968 SF"},{label:"Rate",val:"$18.24/SF/YR"},{label:"Built",val:"1983"},{label:"Type",val:"Industrial"}],
-    desc: "Small-bay industrial space suited to local contractors and light assembly operations in Whitney Ranch."
-  }
-];
-
-let activeWhPin = null;
-document.querySelectorAll('.wh-pin').forEach(pin => {
-  pin.addEventListener('click', function(e) {
-    e.stopPropagation();
-    const id = parseInt(this.getAttribute('data-id'));
-    const prop = hendersonProperties[id];
-    if (activeWhPin) activeWhPin.classList.remove('active');
-    this.classList.add('active');
-    activeWhPin = this;
-
-    const popup = document.getElementById('wh-popup');
-    document.getElementById('wh-popup-badge').textContent = prop.badge;
-    document.getElementById('wh-popup-title').textContent = prop.title;
-    document.getElementById('wh-popup-loc').textContent = prop.location;
-    document.getElementById('wh-popup-desc').textContent = prop.desc;
-    const specsHtml = prop.specs.map(s => `<div style="background:var(--dark-3);border:1px solid var(--border);border-radius:6px;padding:6px 8px"><span style="font-size:0.6rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);display:block">${s.label}</span><span style="font-size:0.78rem;color:var(--text-primary)">${s.val}</span></div>`).join('');
-    document.getElementById('wh-popup-specs').innerHTML = specsHtml;
-
-    const canvas = document.getElementById('wh-canvas');
-    const canvasRect = canvas.getBoundingClientRect();
-    const pinRect = this.getBoundingClientRect();
-    const popupWidth = 300;
-
-    let left = (pinRect.left - canvasRect.left) + (pinRect.width / 2) - (popupWidth / 2);
-    left = Math.max(8, Math.min(left, canvasRect.width - popupWidth - 8));
-
-    let pinTopRelative = pinRect.top - canvasRect.top;
-    const showAbove = pinTopRelative > 220;
-    popup.style.left = left + 'px';
-    popup.style.right = 'auto';
-    if (showAbove) {
-      popup.style.bottom = (canvasRect.height - pinTopRelative + 10) + 'px';
-      popup.style.top = 'auto';
-    } else {
-      popup.style.top = (pinTopRelative + 20) + 'px';
-      popup.style.bottom = 'auto';
-    }
-    popup.style.display = 'block';
-  });
-});
-
-function closeWhPopup() {
-  document.getElementById('wh-popup').style.display = 'none';
-  if (activeWhPin) { activeWhPin.classList.remove('active'); activeWhPin = null; }
-}
-document.getElementById('wh-canvas').addEventListener('click', function(e) {
-  if (e.target === this) closeWhPopup();
 });
 </script>
 </body>
